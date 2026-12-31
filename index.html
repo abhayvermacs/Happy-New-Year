@@ -733,6 +733,7 @@
     let activeSenderName = "Abhay";
     let activeCustomMessage = null;
     let unwrapTaps = 0;
+    let celebrationLoop = null;
 
     function runUnlockAnimation() {
       unwrapTaps = 0;
@@ -822,7 +823,13 @@
           }
 
           card.classList.add("active");
-          burstEmojis(14);
+          burstEmojis(18);
+          if (celebrationLoop) clearInterval(celebrationLoop);
+          celebrationLoop = setInterval(() => {
+            if (!card.classList.contains("active")) return;
+            burstEmojis(5);
+            launchFirework(Math.random() * W * 0.8 + W * 0.1, Math.random() * H * 0.42 + H * 0.08, 52);
+          }, 2200);
           window.scrollTo({ top: 0, behavior: "smooth" });
 
           for (let i = 0; i < 6; i++) {
@@ -853,6 +860,7 @@
 
     document.getElementById("backBtn").addEventListener("click", (e) => {
       e.stopPropagation();
+      if (celebrationLoop) { clearInterval(celebrationLoop); celebrationLoop = null; }
       if (window.location.hash) {
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
@@ -1043,8 +1051,13 @@
     });
 
     setInterval(() => {
-      launchFirework(Math.random() * W * 0.8 + W * 0.1, Math.random() * H * 0.38 + H * 0.08);
-    }, 2200);
+      launchFirework(Math.random() * W * 0.8 + W * 0.1, Math.random() * H * 0.4 + H * 0.08, 50);
+      if (card.classList.contains("active")) {
+        setTimeout(() => {
+          launchFirework(Math.random() * W * 0.8 + W * 0.1, Math.random() * H * 0.38 + H * 0.1, 45);
+        }, 350);
+      }
+    }, 1100);
 
     function animate() {
       ctx.fillStyle = "rgba(5, 8, 20, 0.24)";
