@@ -36,12 +36,32 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.12), transparent 50%),
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.16), transparent 50%),
         linear-gradient(180deg, #040611 0%, #0b1126 55%, #111827 100%);
       z-index: 0;
       pointer-events: none;
+    }
+
+    /* Ambient Rotating Golden Aura */
+    .aura {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(85vw, 520px);
+      height: min(85vw, 520px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(253, 224, 71, 0.14), rgba(168, 85, 247, 0.12), rgba(56, 189, 248, 0.1), rgba(253, 224, 71, 0.14));
+      filter: blur(55px);
+      z-index: 0;
+      pointer-events: none;
+      animation: spinAura 18s linear infinite;
+    }
+    @keyframes spinAura {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
     }
 
     #fwCanvas {
@@ -52,6 +72,27 @@
       height: 100dvh;
       z-index: 1;
       pointer-events: none;
+    }
+
+    /* Floating Celebratory Emojis Layer */
+    #emojiLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .float-emoji {
+      position: absolute;
+      bottom: -40px;
+      font-size: 1.8rem;
+      opacity: 0;
+      animation: floatUp 4.2s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      100% { transform: translateY(-105vh) scale(1.25) rotate(25deg); opacity: 0; }
     }
 
     .music-toggle {
@@ -112,11 +153,12 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #fde047;
-      background: rgba(253, 224, 71, 0.12);
-      border: 1px solid rgba(253, 224, 71, 0.35);
+      background: rgba(253, 224, 71, 0.14);
+      border: 1px solid rgba(253, 224, 71, 0.45);
       padding: 6px 15px;
       border-radius: 999px;
       margin-bottom: 14px;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.18);
     }
 
     h1 {
@@ -151,12 +193,13 @@
 
     .time-box {
       flex: 1;
-      background: rgba(15, 23, 42, 0.76);
-      border: 1px solid rgba(253, 224, 71, 0.34);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(253, 224, 71, 0.4);
       border-radius: 14px;
       padding: clamp(9px, 2.6vw, 12px) 6px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     .time-box .num {
@@ -289,9 +332,9 @@
       align-items: center;
       justify-content: center;
       font-size: 3.4rem;
-      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.35), rgba(245, 158, 11, 0.14));
-      border: 2px solid rgba(253, 224, 71, 0.75);
-      box-shadow: 0 0 40px rgba(253, 224, 71, 0.35);
+      background: radial-gradient(circle at 30% 30%, rgba(254, 240, 138, 0.38), rgba(245, 158, 11, 0.16));
+      border: 2px solid rgba(253, 224, 71, 0.8);
+      box-shadow: 0 0 44px rgba(253, 224, 71, 0.4);
       cursor: pointer;
       animation: pulseOrb 1.8s ease-in-out infinite;
     }
@@ -318,8 +361,8 @@
       font-size: 0.9rem;
       font-weight: 700;
       color: #fde047;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid rgba(253, 224, 71, 0.45);
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(253, 224, 71, 0.5);
       padding: 8px 18px;
       border-radius: 999px;
     }
@@ -330,13 +373,13 @@
       width: 100%;
       max-width: min(92vw, 460px);
       background: rgba(15, 23, 42, 0.92);
-      border: 1.5px solid rgba(253, 224, 71, 0.6);
+      border: 1.5px solid rgba(253, 224, 71, 0.62);
       border-radius: 24px;
       padding: 28px 22px 24px;
       margin: 16px auto;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(253, 224, 71, 0.2);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 48px rgba(253, 224, 71, 0.24);
       animation: popIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -481,7 +524,9 @@
 </head>
 <body>
   <div class="bg"></div>
+  <div class="aura"></div>
   <canvas id="fwCanvas"></canvas>
+  <div id="emojiLayer"></div>
 
   <!-- Background Song (Place song.mp3 in the same folder as index.html) -->
   <audio id="nyAudio" src="song.mp3" preload="auto" loop playsinline></audio>
@@ -572,7 +617,7 @@
   <div class="hint">Tap or swipe anywhere for fireworks & sparkles ✨</div>
 
   <script>
-    // ---------- 1. Personalized Wishes (Special messages for 13 friends, warm fallback for everyone else) ----------
+    // ---------- 1. Personalized Wishes ----------
     const FRIENDS_WISHES = {
       // --- PG Mates (not in TCS batch) ---
       "ravi": "Happy New Year 2027, Ravi bhai! Sharing a PG with you has genuinely been one of the best parts of this year—all the late-night chats, chai breaks, and random laughs really kept things going. Wishing you big wins, good health, and an awesome 2027!",
@@ -596,7 +641,7 @@
       "piyush": "Happy New Year 2027, Piyush bhai! Even though we’re on different projects, sitting right next to each other made the workdays way lighter and more fun. Wishing you fewer bugs, smooth releases, solid growth, and a great 2027!"
     };
 
-    // ---------- 2. UTF-8 Safe Base64 Encoding/Decoding for Hidden URL Wishes ----------
+    // ---------- 2. UTF-8 Safe Base64 Encoding/Decoding ----------
     function encodeWishPayload(obj) {
       const json = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(json);
@@ -654,7 +699,24 @@
       }
     });
 
-    // ---------- 4. Interactive Flow: Gate -> 2026/2027 Transition -> Tap 3x -> Card ----------
+    // ---------- Floating Celebration Emojis ----------
+    const emojiLayer = document.getElementById("emojiLayer");
+    const partyEmojis = ["✨", "🎉", "🥂", "🎆", "🥳", "🌟"];
+    function burstEmojis(count = 10) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "float-emoji";
+          el.textContent = partyEmojis[Math.floor(Math.random() * partyEmojis.length)];
+          el.style.left = `${Math.random() * 90 + 5}vw`;
+          el.style.fontSize = `${Math.random() * 1.1 + 1.3}rem`;
+          emojiLayer.appendChild(el);
+          setTimeout(() => el.remove(), 4300);
+        }, i * 180);
+      }
+    }
+
+    // ---------- 4. Interactive Flow ----------
     const introView = document.getElementById("introView");
     const yearTransition = document.getElementById("yearTransition");
     const yearDisplay = document.getElementById("yearDisplay");
@@ -723,7 +785,6 @@
       runUnlockAnimation();
     }
 
-    // If opened via someone's secret encoded link (#...)
     if (customWishData) {
       activeDisplayName = customWishData.t;
       activeSenderName = customWishData.f;
@@ -761,6 +822,7 @@
           }
 
           card.classList.add("active");
+          burstEmojis(14);
           window.scrollTo({ top: 0, behavior: "smooth" });
 
           for (let i = 0; i < 6; i++) {
@@ -782,10 +844,9 @@
       }
     });
 
-    // Fixed WhatsApp emoji encoding using api.whatsapp.com/send + String.fromCodePoint
     document.getElementById("replyBtn").addEventListener("click", (e) => {
       e.stopPropagation();
-      const emojis = String.fromCodePoint(0x1F386, 0x1F942); // 🎆🥂
+      const emojis = String.fromCodePoint(0x1F386, 0x1F942);
       const text = `Thank you ${activeSenderName}! Happy New Year 2027 to you too! ${emojis}`;
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
     });
@@ -805,7 +866,7 @@
       setTimeout(() => nameInput.focus(), 150);
     });
 
-    // ---------- 5. Create & Share Your Own Wish Logic ----------
+    // ---------- 5. Create & Share Your Own Wish ----------
     const creatorFrom = document.getElementById("creatorFrom");
     const creatorTo = document.getElementById("creatorTo");
     const creatorMsg = document.getElementById("creatorMsg");
@@ -864,7 +925,7 @@
       e.stopPropagation();
       if (!latestShareUrl) return;
       const to = creatorTo.value.trim();
-      const giftEmoji = String.fromCodePoint(0x1F381, 0x2728); // 🎁✨
+      const giftEmoji = String.fromCodePoint(0x1F381, 0x2728);
       const text = `Hey ${to}, I made a secret New Year 2027 wish for you! Tap to open ${giftEmoji}\n${latestShareUrl}`;
       window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
     });
@@ -883,11 +944,38 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // ---------- 7. High-DPI Fireworks + Sparkle Trail Canvas ----------
+    // ---------- 7. High-DPI Canvas: Ambient Stars + Floating Bokeh + Fireworks ----------
     const canvas = document.getElementById("fwCanvas");
     const ctx = canvas.getContext("2d");
     let W = window.innerWidth;
     let H = window.innerHeight;
+
+    const stars = [];
+    const bokeh = [];
+
+    function initAmbience() {
+      stars.length = 0;
+      bokeh.length = 0;
+      for (let i = 0; i < 65; i++) {
+        stars.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.4 + 0.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.025 + 0.01
+        });
+      }
+      for (let i = 0; i < 16; i++) {
+        bokeh.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 5 + 2.5,
+          vy: -(Math.random() * 0.35 + 0.15),
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.28 + 0.1
+        });
+      }
+    }
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -896,6 +984,7 @@
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initAmbience();
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
@@ -947,6 +1036,7 @@
 
     document.getElementById("fireworkBtn").addEventListener("click", (e) => {
       e.stopPropagation();
+      burstEmojis(8);
       for (let i = 0; i < 4; i++) {
         setTimeout(() => launchFirework(Math.random() * W * 0.8 + W * 0.1, Math.random() * H * 0.45 + H * 0.1), i * 180);
       }
@@ -954,12 +1044,38 @@
 
     setInterval(() => {
       launchFirework(Math.random() * W * 0.8 + W * 0.1, Math.random() * H * 0.38 + H * 0.08);
-    }, 2400);
+    }, 2200);
 
     function animate() {
       ctx.fillStyle = "rgba(5, 8, 20, 0.24)";
       ctx.fillRect(0, 0, W, H);
 
+      // Draw Twinkling Stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.phase += s.speed;
+        const a = 0.25 + 0.55 * Math.abs(Math.sin(s.phase));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = "#fffbeb";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw Floating Golden Bokeh
+      for (let i = 0; i < bokeh.length; i++) {
+        const b = bokeh[i];
+        b.y += b.vy;
+        b.x += b.vx;
+        if (b.y < -15) { b.y = H + 15; b.x = Math.random() * W; }
+        ctx.globalAlpha = b.alpha;
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw Fireworks & Sparkles
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
